@@ -44,7 +44,7 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
     <div
       className="glass-panel"
       style={{
-        padding: '14px',
+        padding: '12px',
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
@@ -59,7 +59,9 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
           alignItems: 'center',
           borderBottom: '1px solid rgba(56,189,248,0.15)',
           paddingBottom: '8px',
-          marginBottom: '10px'
+          marginBottom: '10px',
+          flexWrap: 'wrap',
+          gap: '6px'
         }}
       >
         <div>
@@ -70,13 +72,13 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
             <span style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 'bold' }}>{soldier.name}</span>
           </div>
           <p style={{ fontSize: '10px', color: '#64748b', fontFamily: 'monospace', margin: '2px 0 0 0' }}>
-            NODE-ID: {soldier.id} | POS: {soldier.lat.toFixed(4)}, {soldier.lng.toFixed(4)}
+            ID: {soldier.id} | {soldier.lat.toFixed(4)}, {soldier.lng.toFixed(4)}
           </p>
         </div>
 
         <div
           style={{
-            padding: '4px 10px',
+            padding: '3px 8px',
             borderRadius: '4px',
             fontWeight: 'bold',
             fontFamily: 'monospace',
@@ -155,76 +157,76 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
       </div>
 
       {/* Vitals 4-Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '10px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))', gap: '8px', marginBottom: '10px' }}>
         {/* Heart Rate */}
-        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
+        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
           <div style={{ fontSize: '10px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <Heart style={{ width: '12px', height: '12px', color: '#f43f5e' }} /> HEART RATE
           </div>
           <div
             style={{
-              fontSize: '22px',
+              fontSize: '20px',
               fontWeight: 'bold',
               fontFamily: 'monospace',
               color: vitals.hr > 110 || vitals.hr < 50 ? '#ef4444' : '#f8fafc',
               marginTop: '4px'
             }}
           >
-            {Math.round(vitals.hr)} <span style={{ fontSize: '11px', color: '#64748b' }}>BPM</span>
+            {Math.round(vitals.hr)} <span style={{ fontSize: '10px', color: '#64748b' }}>BPM</span>
           </div>
         </div>
 
         {/* SpO2 */}
-        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
+        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
           <div style={{ fontSize: '10px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <Activity style={{ width: '12px', height: '12px', color: '#38bdf8' }} /> SpO₂ OXYGEN
           </div>
           <div
             style={{
-              fontSize: '22px',
+              fontSize: '20px',
               fontWeight: 'bold',
               fontFamily: 'monospace',
               color: vitals.spo2 < 95 ? '#ef4444' : '#38bdf8',
               marginTop: '4px'
             }}
           >
-            {Math.round(vitals.spo2)} <span style={{ fontSize: '11px', color: '#64748b' }}>%</span>
+            {Math.round(vitals.spo2)} <span style={{ fontSize: '10px', color: '#64748b' }}>%</span>
           </div>
         </div>
 
         {/* Temperature */}
-        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
+        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
           <div style={{ fontSize: '10px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <Thermometer style={{ width: '12px', height: '12px', color: '#f59e0b' }} /> BODY TEMP
           </div>
           <div
             style={{
-              fontSize: '22px',
+              fontSize: '20px',
               fontWeight: 'bold',
               fontFamily: 'monospace',
               color: vitals.temp > 37.8 || vitals.temp < 36.0 ? '#ef4444' : '#f59e0b',
               marginTop: '4px'
             }}
           >
-            {vitals.temp.toFixed(1)} <span style={{ fontSize: '11px', color: '#64748b' }}>°C</span>
+            {vitals.temp.toFixed(1)} <span style={{ fontSize: '10px', color: '#64748b' }}>°C</span>
           </div>
         </div>
 
         {/* MPU Motion */}
-        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
+        <div style={{ background: 'rgba(15,23,42,0.6)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
           <div style={{ fontSize: '10px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <Gauge style={{ width: '12px', height: '12px', color: '#10b981' }} /> MPU MOTION
           </div>
           <div
             style={{
-              fontSize: '22px',
+              fontSize: '20px',
               fontWeight: 'bold',
               fontFamily: 'monospace',
               color: vitals.motionEnergy > 0.6 ? '#f59e0b' : '#10b981',
               marginTop: '4px'
             }}
           >
-            {vitals.motionEnergy.toFixed(2)} <span style={{ fontSize: '11px', color: '#64748b' }}>g</span>
+            {vitals.motionEnergy.toFixed(2)} <span style={{ fontSize: '10px', color: '#64748b' }}>g</span>
           </div>
         </div>
       </div>

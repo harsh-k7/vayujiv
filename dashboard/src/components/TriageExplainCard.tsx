@@ -17,7 +17,7 @@ export const TriageExplainCard: React.FC<TriageExplainCardProps> = ({ triage }) 
     triage.priority === 'YELLOW' ? '#f59e0b' : '#10b981';
 
   return (
-    <div className="glass-panel" style={{ padding: '12px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+    <div className="glass-panel" style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div
         style={{
           display: 'flex',
@@ -25,7 +25,9 @@ export const TriageExplainCard: React.FC<TriageExplainCardProps> = ({ triage }) 
           alignItems: 'center',
           borderBottom: '1px solid rgba(56,189,248,0.15)',
           paddingBottom: '8px',
-          marginBottom: '10px'
+          marginBottom: '8px',
+          flexWrap: 'wrap',
+          gap: '6px'
         }}
       >
         <h3
@@ -53,7 +55,7 @@ export const TriageExplainCard: React.FC<TriageExplainCardProps> = ({ triage }) 
             fontFamily: 'monospace'
           }}
         >
-          ML CONFIDENCE: {(triage.mlConfidence * 100).toFixed(0)}%
+          CONFIDENCE: {(triage.mlConfidence * 100).toFixed(0)}%
         </span>
       </div>
 
@@ -64,14 +66,14 @@ export const TriageExplainCard: React.FC<TriageExplainCardProps> = ({ triage }) 
           padding: '8px 10px',
           borderRadius: '6px',
           border: '1px solid rgba(56,189,248,0.15)',
-          marginBottom: '10px',
+          marginBottom: '8px',
           fontSize: '11px'
         }}
       >
         <div style={{ fontSize: '9px', color: '#94a3b8', fontFamily: 'monospace', marginBottom: '3px' }}>
           CLINICAL TRIAGE RATIONALE:
         </div>
-        <div style={{ color: '#f8fafc', fontWeight: 500, lineHeight: 1.4 }}>
+        <div style={{ color: '#f8fafc', fontWeight: 500, lineHeight: 1.4, wordBreak: 'break-word' }}>
           {triage.explain}
         </div>
       </div>
@@ -87,25 +89,25 @@ export const TriageExplainCard: React.FC<TriageExplainCardProps> = ({ triage }) 
           fontFamily: 'monospace'
         }}
       >
-        <div style={{ color: '#38bdf8', fontWeight: 'bold', marginBottom: '6px' }}>
+        <div style={{ color: '#38bdf8', fontWeight: 'bold', marginBottom: '6px', fontSize: '10px', wordBreak: 'break-word' }}>
           FORMULA: S = 0.40·dSpO₂ + 0.30·dHR + 0.20·dT + 0.10·dM
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '4px', textAlign: 'center' }}>
-          <div style={{ background: '#0f172a', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <div style={{ color: '#64748b', fontSize: '9px' }}>dSpO2</div>
-            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '11px' }}>{comp.dSpO2.toFixed(2)}</div>
+          <div style={{ background: '#0f172a', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)', minWidth: 0 }}>
+            <div style={{ color: '#64748b', fontSize: '8px' }}>dSpO2</div>
+            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '10px' }}>{comp.dSpO2.toFixed(2)}</div>
           </div>
-          <div style={{ background: '#0f172a', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <div style={{ color: '#64748b', fontSize: '9px' }}>dHR</div>
-            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '11px' }}>{comp.dHR.toFixed(2)}</div>
+          <div style={{ background: '#0f172a', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)', minWidth: 0 }}>
+            <div style={{ color: '#64748b', fontSize: '8px' }}>dHR</div>
+            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '10px' }}>{comp.dHR.toFixed(2)}</div>
           </div>
-          <div style={{ background: '#0f172a', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <div style={{ color: '#64748b', fontSize: '9px' }}>dT</div>
-            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '11px' }}>{comp.dT.toFixed(2)}</div>
+          <div style={{ background: '#0f172a', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)', minWidth: 0 }}>
+            <div style={{ color: '#64748b', fontSize: '8px' }}>dT</div>
+            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '10px' }}>{comp.dT.toFixed(2)}</div>
           </div>
-          <div style={{ background: '#0f172a', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <div style={{ color: '#64748b', fontSize: '9px' }}>dM</div>
-            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '11px' }}>{comp.dM.toFixed(2)}</div>
+          <div style={{ background: '#0f172a', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)', minWidth: 0 }}>
+            <div style={{ color: '#64748b', fontSize: '8px' }}>dM</div>
+            <div style={{ color: '#f8fafc', fontWeight: 'bold', fontSize: '10px' }}>{comp.dM.toFixed(2)}</div>
           </div>
         </div>
 

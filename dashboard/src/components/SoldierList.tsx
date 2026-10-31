@@ -6,16 +6,17 @@ interface SoldierListProps {
   soldiers: Soldier[];
   selectedSoldierId: string | null;
   onSelectSoldier: (id: string) => void;
+  onViewVitals?: () => void;
 }
 
-export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSoldierId, onSelectSoldier }) => {
+export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSoldierId, onSelectSoldier, onViewVitals }) => {
   const sorted = [...soldiers].sort((a, b) => {
     const w: Record<string, number> = { RED: 3, YELLOW: 2, GREEN: 1 };
     return (w[b.triage.priority] || 0) - (w[a.triage.priority] || 0);
   });
 
   return (
-    <div className="glass-panel" style={{ padding: '12px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+    <div className="glass-panel" style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div
         style={{
           display: 'flex',
@@ -23,7 +24,7 @@ export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSold
           alignItems: 'center',
           borderBottom: '1px solid rgba(56,189,248,0.15)',
           paddingBottom: '8px',
-          marginBottom: '10px'
+          marginBottom: '8px'
         }}
       >
         <h2
@@ -76,24 +77,24 @@ export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSold
                   ? '1px solid rgba(239,68,68,0.6)'
                   : '1px solid rgba(56,189,248,0.15)',
                 borderRadius: '6px',
-                padding: '10px',
+                padding: '9px 10px',
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
+                transition: 'all 0.15s ease',
                 boxShadow: isSelected ? '0 0 12px rgba(56,189,248,0.25)' : 'none'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <div>
-                  <span style={{ fontWeight: 'bold', color: '#f8fafc', fontSize: '12px', fontFamily: 'monospace', marginRight: '6px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', flexWrap: 'wrap', gap: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
+                  <span style={{ fontWeight: 'bold', color: '#f8fafc', fontSize: '12px', fontFamily: 'monospace' }}>
                     {soldier.callsign}
                   </span>
                   {soldier.id === 'S1' && (
                     soldier.packetCount ? (
-                      <span style={{ fontSize: '9px', background: 'rgba(5, 150, 105, 0.3)', color: '#34d399', padding: '1px 5px', borderRadius: '3px', border: '1px solid #10b981', marginRight: '6px', fontWeight: 'bold', fontFamily: 'monospace' }}>
-                        ● ESP32 LIVE (#{soldier.packetCount})
+                      <span style={{ fontSize: '9px', background: 'rgba(5, 150, 105, 0.3)', color: '#34d399', padding: '1px 4px', borderRadius: '3px', border: '1px solid #10b981', fontWeight: 'bold', fontFamily: 'monospace' }}>
+                        ● LIVE #{soldier.packetCount}
                       </span>
                     ) : (
-                      <span style={{ fontSize: '9px', background: 'rgba(180, 83, 9, 0.25)', color: '#fbbf24', padding: '1px 5px', borderRadius: '3px', border: '1px solid #f59e0b', marginRight: '6px', fontWeight: 'bold', fontFamily: 'monospace' }}>
+                      <span style={{ fontSize: '9px', background: 'rgba(180, 83, 9, 0.25)', color: '#fbbf24', padding: '1px 4px', borderRadius: '3px', border: '1px solid #f59e0b', fontWeight: 'bold', fontFamily: 'monospace' }}>
                         ○ AWAITING ESP32
                       </span>
                     )
@@ -104,20 +105,21 @@ export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSold
                   style={{
                     fontSize: '10px',
                     fontWeight: 'bold',
-                    padding: '2px 7px',
+                    padding: '2px 6px',
                     borderRadius: '4px',
                     background: badgeBg,
                     border: `1px solid ${badgeBorder}`,
                     color: badgeText,
-                    fontFamily: 'monospace'
+                    fontFamily: 'monospace',
+                    whiteSpace: 'nowrap'
                   }}
                 >
                   {prio} ({(soldier.triage.score * 100).toFixed(0)}%)
                 </span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', textAlign: 'center' }}>
-                <div style={{ background: '#030712', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '4px', textAlign: 'center' }}>
+                <div style={{ background: '#030712', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
                   <div style={{ fontSize: '8px', color: '#64748b' }}>HR</div>
                   <div
                     style={{
@@ -131,7 +133,7 @@ export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSold
                   </div>
                 </div>
 
-                <div style={{ background: '#030712', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ background: '#030712', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
                   <div style={{ fontSize: '8px', color: '#64748b' }}>SpO₂</div>
                   <div
                     style={{
@@ -145,14 +147,14 @@ export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSold
                   </div>
                 </div>
 
-                <div style={{ background: '#030712', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ background: '#030712', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
                   <div style={{ fontSize: '8px', color: '#64748b' }}>TEMP</div>
                   <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#f59e0b', fontFamily: 'monospace' }}>
                     {soldier.vitals.temp.toFixed(1)}°
                   </div>
                 </div>
 
-                <div style={{ background: '#030712', padding: '4px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ background: '#030712', padding: '4px 2px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.05)' }}>
                   <div style={{ fontSize: '8px', color: '#64748b' }}>BAT</div>
                   <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#10b981', fontFamily: 'monospace' }}>
                     {Math.round(soldier.vitals.battery)}%
@@ -161,7 +163,7 @@ export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSold
               </div>
 
               {(soldier.vitals.isFall || soldier.vitals.panic) && (
-                <div style={{ marginTop: '6px', display: 'flex', gap: '4px' }}>
+                <div style={{ marginTop: '5px', display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
                   {soldier.vitals.isFall && (
                     <span style={{ fontSize: '9px', background: '#991b1b', color: '#fee2e2', padding: '2px 5px', borderRadius: '3px', fontWeight: 'bold' }}>
                       FALL DETECTED
@@ -172,6 +174,30 @@ export const SoldierList: React.FC<SoldierListProps> = ({ soldiers, selectedSold
                       SOS PANIC
                     </span>
                   )}
+                </div>
+              )}
+
+              {isSelected && onViewVitals && (
+                <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'flex-end' }}>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onViewVitals();
+                    }}
+                    style={{
+                      background: 'rgba(56,189,248,0.15)',
+                      border: '1px solid #38bdf8',
+                      color: '#38bdf8',
+                      padding: '3px 8px',
+                      borderRadius: '4px',
+                      fontSize: '10px',
+                      fontFamily: 'monospace',
+                      fontWeight: 'bold',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    VIEW VITALS TELEMETRY →
+                  </button>
                 </div>
               )}
             </div>

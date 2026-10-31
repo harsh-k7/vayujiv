@@ -55,6 +55,9 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
     const map = leafletMapRef.current;
     if (!map) return;
 
+    // Trigger size invalidation to avoid grey tiles when container resizes or unhides
+    map.invalidateSize();
+
     // Base Station Marker update
     if (baseStation) {
       const baseIcon = L.divIcon({
@@ -148,6 +151,20 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
     }
   }, [soldiers, drone, selectedSoldierId, baseStation, noFlyZones, onSelectSoldier]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (leafletMapRef.current) {
+        leafletMapRef.current.invalidateSize();
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    const timer = setTimeout(handleResize, 300);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      clearTimeout(timer);
+    };
+  }, []);
+
   const handleRecenter = () => {
     const map = leafletMapRef.current;
     if (!map) return;
@@ -158,29 +175,30 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
   };
 
   return (
-    <div className="glass-panel" style={{ padding: '12px', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
+    <div className="glass-panel" style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '6px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <MapPin style={{ width: '16px', height: '16px', color: '#38bdf8' }} />
+          <MapPin style={{ width: '15px', height: '15px', color: '#38bdf8' }} />
           <h2 style={{ fontSize: '12px', fontWeight: 'bold', color: '#38bdf8', margin: 0, fontFamily: 'var(--font-hud)' }}>
-            TACTICAL RADAR & A* UAV PATHFINDING
+            TACTICAL RADAR & A* UAV
           </h2>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '10px', fontFamily: 'monospace' }}>
-          <span style={{ color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px' }}>● GREEN</span>
-          <span style={{ color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '4px' }}>● YELLOW</span>
-          <span style={{ color: '#ef4444', display: 'flex', alignItems: 'center', gap: '4px' }}>● RED</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', fontFamily: 'monospace' }}>
+          <span style={{ color: '#10b981', display: 'flex', alignItems: 'center', gap: '3px' }}>● GRN</span>
+          <span style={{ color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '3px' }}>● YLW</span>
+          <span style={{ color: '#ef4444', display: 'flex', alignItems: 'center', gap: '3px' }}>● RED</span>
           <button
             onClick={handleRecenter}
             style={{
               background: '#0369a1',
               color: '#fff',
               border: '1px solid #38bdf8',
-              padding: '2px 8px',
+              padding: '3px 8px',
               borderRadius: '4px',
               fontSize: '10px',
               cursor: 'pointer',
-              fontFamily: 'monospace'
+              fontFamily: 'monospace',
+              minHeight: '26px'
             }}
           >
             FOCUS SOLDIER
@@ -188,7 +206,34 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         </div>
       </div>
 
-      <div ref={mapContainerRef} style={{ width: '100%', flex: 1, minHeight: '340px', borderRadius: '6px' }} />
+      {/* Quick Soldier Selector Strip for fast mobile thumb tapping */}
+      <div className="mobile-soldier-strip">
+        {soldiers.map((s) => {
+          const isSelected = s.id === selectedSoldierId;
+          const prio = s.triage.priority;
+          const prioColor = prio === 'RED' ? '#ef4444' : prio === 'YELLOW' ? '#f59e0b' : '#10b981';
+          return (
+            <button
+              key={s.id}
+              onClick={() => {
+                onSelectSoldier(s.id);
+                if (leafletMapRef.current && s.lat) {
+                  leafletMapRef.current.panTo([s.lat, s.lng], { animate: true });
+                }
+              }}
+              className={`mobile-soldier-chip ${isSelected ? 'selected' : ''}`}
+              style={{
+                borderLeft: `3px solid ${prioColor}`
+              }}
+            >
+              <span>{s.callsign}</span>
+              <span style={{ fontSize: '10px', color: '#94a3b8' }}>{Math.round(s.vitals.hr)}bpm</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div ref={mapContainerRef} style={{ width: '100%', flex: 1, minHeight: '320px', borderRadius: '6px' }} />
     </div>
   );
 };

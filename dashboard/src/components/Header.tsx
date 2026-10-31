@@ -72,261 +72,258 @@ GPS fix age (ms): 35`
     <header
       className="glass-panel"
       style={{
-        padding: '12px 18px',
-        marginBottom: '12px',
+        padding: '10px 14px',
+        marginBottom: '10px',
         display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '12px'
+        flexDirection: 'column',
+        gap: '10px'
       }}
     >
-      {/* Brand & Project Info */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-        <div
-          style={{
-            width: '42px',
-            height: '42px',
-            borderRadius: '8px',
-            background: 'linear-gradient(135deg, #0369a1 0%, #082f49 100%)',
-            border: '1px solid #38bdf8',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#38bdf8',
-            boxShadow: '0 0 15px rgba(56,189,248,0.4)'
-          }}
-        >
-          <Shield style={{ width: '24px', height: '24px' }} />
-        </div>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <h1 className="hud-font" style={{ fontSize: '20px', fontWeight: 'bold', color: '#f8fafc', margin: 0, letterSpacing: '0.08em' }}>
-              VAYUJIV
-            </h1>
-            <span
-              style={{
-                fontSize: '10px',
-                padding: '2px 8px',
-                borderRadius: '4px',
-                background: '#0c4a6e',
-                color: '#38bdf8',
-                fontFamily: 'monospace',
-                fontWeight: 'bold',
-                border: '1px solid rgba(56,189,248,0.3)'
-              }}
-            >
-              COMMAND POST v1.0
-            </span>
+      {/* Top Bar: Brand, Clock & Actions */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '8px'
+        }}
+      >
+        {/* Brand & Project Info */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div
+            style={{
+              width: '38px',
+              height: '38px',
+              borderRadius: '8px',
+              background: 'linear-gradient(135deg, #0369a1 0%, #082f49 100%)',
+              border: '1px solid #38bdf8',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#38bdf8',
+              boxShadow: '0 0 15px rgba(56,189,248,0.4)',
+              flexShrink: 0
+            }}
+          >
+            <Shield style={{ width: '22px', height: '22px' }} />
           </div>
-          <p style={{ fontSize: '11px', color: '#94a3b8', margin: 0 }}>
-            Autonomous Battlefield Medical Intelligence & Rescue System
-          </p>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <h1 className="hud-font" style={{ fontSize: '18px', fontWeight: 'bold', color: '#f8fafc', margin: 0, letterSpacing: '0.08em' }}>
+                VAYUJIV
+              </h1>
+              <span
+                style={{
+                  fontSize: '9px',
+                  padding: '2px 6px',
+                  borderRadius: '4px',
+                  background: '#0c4a6e',
+                  color: '#38bdf8',
+                  fontFamily: 'monospace',
+                  fontWeight: 'bold',
+                  border: '1px solid rgba(56,189,248,0.3)'
+                }}
+              >
+                COMMAND POST v1.0
+              </span>
+            </div>
+            <p style={{ fontSize: '10px', color: '#94a3b8', margin: 0, display: 'none' }} className="brand-subtitle">
+              Autonomous Battlefield Medical Intelligence & Rescue System
+            </p>
+          </div>
+        </div>
+
+        {/* Live Clock & Quick Action Triggers */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div
+            style={{
+              background: '#020617',
+              padding: '5px 10px',
+              borderRadius: '6px',
+              border: '1px solid rgba(56,189,248,0.3)',
+              color: '#38bdf8',
+              fontFamily: 'monospace',
+              fontWeight: 'bold',
+              fontSize: '11px',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            {time} IST
+          </div>
+
+          <button
+            onClick={() => setShowIoTModal(true)}
+            style={{
+              background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+              color: '#fff',
+              border: '1px solid #38bdf8',
+              borderRadius: '6px',
+              padding: '6px 10px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px',
+              fontSize: '11px',
+              fontFamily: 'monospace',
+              fontWeight: 'bold',
+              cursor: 'pointer',
+              boxShadow: '0 0 10px rgba(56,189,248,0.3)',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <Cpu style={{ width: '14px', height: '14px' }} />
+            <span>ESP32 IOT</span>
+          </button>
         </div>
       </div>
 
-      {/* Real-time Status Badges */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', flexWrap: 'wrap' }}>
-        {/* LoRa Uplink */}
-        <div
-          style={{
-            background: 'rgba(15,23,42,0.8)',
-            padding: '6px 12px',
-            borderRadius: '6px',
-            border: '1px solid rgba(56,189,248,0.2)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <Radio style={{ width: '16px', height: '16px', color: '#10b981' }} />
-          <div>
-            <div style={{ fontSize: '9px', color: '#64748b', fontFamily: 'monospace' }}>LORA GATEWAY</div>
-            <div style={{ color: '#10b981', fontWeight: 'bold', fontFamily: 'monospace' }}>
-              865–867 MHz · SF7
+      {/* Second Row: Real-time Status Badges & Scenario Dropdown */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px',
+          flexWrap: 'wrap',
+          borderTop: '1px solid rgba(56,189,248,0.1)',
+          paddingTop: '8px'
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', flex: '1 1 auto' }}>
+          {/* LoRa Uplink */}
+          <div
+            style={{
+              background: 'rgba(15,23,42,0.8)',
+              padding: '4px 8px',
+              borderRadius: '5px',
+              border: '1px solid rgba(56,189,248,0.2)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <Radio style={{ width: '13px', height: '13px', color: '#10b981', flexShrink: 0 }} />
+            <div style={{ color: '#10b981', fontWeight: 'bold', fontFamily: 'monospace', fontSize: '11px' }}>
+              865–867 MHz
             </div>
+          </div>
+
+          {/* Squad Status */}
+          <div
+            style={{
+              background: 'rgba(15,23,42,0.8)',
+              padding: '4px 8px',
+              borderRadius: '5px',
+              border: '1px solid rgba(56,189,248,0.2)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <Activity style={{ width: '13px', height: '13px', color: '#38bdf8', flexShrink: 0 }} />
+            <div style={{ color: '#38bdf8', fontWeight: 'bold', fontFamily: 'monospace', fontSize: '11px' }}>
+              {activeSoldiersCount} UNITS {criticalCount > 0 && <span style={{ color: '#ef4444' }}>({criticalCount} CRIT)</span>}
+            </div>
+          </div>
+
+          {/* Drone Status */}
+          <div
+            style={{
+              background: 'rgba(15,23,42,0.8)',
+              padding: '4px 8px',
+              borderRadius: '5px',
+              border: '1px solid rgba(56,189,248,0.2)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <Send style={{ width: '13px', height: '13px', color: drone?.status === 'IDLE' ? '#94a3b8' : '#38bdf8', flexShrink: 0 }} />
+            <div style={{ color: drone?.status === 'IDLE' ? '#cbd5e1' : '#38bdf8', fontWeight: 'bold', fontFamily: 'monospace', fontSize: '11px' }}>
+              UAV: {drone ? drone.status : 'STANDBY'} ({drone?.battery || 100}%)
+            </div>
+            {drone && drone.status !== 'IDLE' && onRecallDrone && (
+              <button
+                onClick={onRecallDrone}
+                title="Emergency Return to Base"
+                style={{
+                  background: '#be123c',
+                  color: '#fff',
+                  border: 'none',
+                  padding: '2px 5px',
+                  borderRadius: '3px',
+                  fontSize: '9px',
+                  cursor: 'pointer',
+                  fontFamily: 'monospace'
+                }}
+              >
+                RECALL
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Squad Status */}
-        <div
-          style={{
-            background: 'rgba(15,23,42,0.8)',
-            padding: '6px 12px',
-            borderRadius: '6px',
-            border: '1px solid rgba(56,189,248,0.2)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <Activity style={{ width: '16px', height: '16px', color: '#38bdf8' }} />
-          <div>
-            <div style={{ fontSize: '9px', color: '#64748b', fontFamily: 'monospace' }}>ACTIVE SQUAD</div>
-            <div style={{ color: '#38bdf8', fontWeight: 'bold', fontFamily: 'monospace' }}>
-              {activeSoldiersCount} UNITS {criticalCount > 0 && <span style={{ color: '#ef4444' }}>({criticalCount} CRITICAL)</span>}
-            </div>
-          </div>
+        {/* Demo Scenario Dropdown */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0, width: '100%', maxWidth: '380px' }}>
+          <span style={{ fontSize: '10px', color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '3px', fontWeight: 'bold', whiteSpace: 'nowrap' }}>
+            <Zap style={{ width: '12px', height: '12px' }} /> DEMO:
+          </span>
+          <select
+            onChange={(e) => {
+              onScenarioChange(e.target.value);
+              e.target.value = '';
+            }}
+            style={{
+              background: '#0f172a',
+              color: '#f8fafc',
+              fontSize: '11px',
+              padding: '5px 8px',
+              borderRadius: '4px',
+              border: '1px solid #0284c7',
+              fontFamily: 'monospace',
+              cursor: 'pointer',
+              flex: 1,
+              minWidth: '180px'
+            }}
+            defaultValue=""
+          >
+            <option value="" disabled>Select Casualty Event...</option>
+            <option value="SOLDIER_2_TRAUMA_CRITICAL">🚨 Soldier 2: Trauma Fall + Severe Hypoxia (Auto Drone)</option>
+            <option value="SOLDIER_3_PANIC_SOS">🚨 Soldier 3: Tactile Emergency SOS Panic Button</option>
+            <option value="SOLDIER_4_HYPOTHERMIA">⚠️ Soldier 4: Hypothermia Critical (33.8 °C)</option>
+            <option value="RESET_ALL_STABLE">🔄 Reset All Soldiers to Stable Patrol</option>
+          </select>
         </div>
-
-        {/* Drone Status */}
-        <div
-          style={{
-            background: 'rgba(15,23,42,0.8)',
-            padding: '6px 12px',
-            borderRadius: '6px',
-            border: '1px solid rgba(56,189,248,0.2)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <Send style={{ width: '16px', height: '16px', color: drone?.status === 'IDLE' ? '#94a3b8' : '#38bdf8' }} />
-          <div>
-            <div style={{ fontSize: '9px', color: '#64748b', fontFamily: 'monospace' }}>MEDICAL DRONE</div>
-            <div style={{ color: drone?.status === 'IDLE' ? '#cbd5e1' : '#38bdf8', fontWeight: 'bold', fontFamily: 'monospace' }}>
-              {drone ? drone.status : 'STANDBY'} ({drone?.battery || 100}%)
-            </div>
-          </div>
-          {drone && drone.status !== 'IDLE' && onRecallDrone && (
-            <button
-              onClick={onRecallDrone}
-              title="Emergency Return to Base"
-              style={{
-                marginLeft: '4px',
-                background: '#be123c',
-                color: '#fff',
-                border: 'none',
-                padding: '3px 6px',
-                borderRadius: '4px',
-                fontSize: '9px',
-                cursor: 'pointer',
-                fontFamily: 'monospace'
-              }}
-            >
-              RECALL
-            </button>
-          )}
-        </div>
-
-        {/* Clock */}
-        <div
-          style={{
-            background: '#020617',
-            padding: '6px 12px',
-            borderRadius: '6px',
-            border: '1px solid rgba(56,189,248,0.3)',
-            color: '#38bdf8',
-            fontFamily: 'monospace',
-            fontWeight: 'bold',
-            fontSize: '12px'
-          }}
-        >
-          {time} IST
-        </div>
-      </div>
-
-      {/* Scenario Injector Dropdown & ESP32 Hardware Link */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-        <button
-          onClick={() => setShowIoTModal(true)}
-          style={{
-            background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-            color: '#fff',
-            border: '1px solid #38bdf8',
-            borderRadius: '6px',
-            padding: '6px 12px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            fontSize: '11px',
-            fontFamily: 'monospace',
-            fontWeight: 'bold',
-            cursor: 'pointer',
-            boxShadow: '0 0 12px rgba(56,189,248,0.3)'
-          }}
-        >
-          <Cpu style={{ width: '15px', height: '15px' }} />
-          <span>ESP32 IOT GATEWAY</span>
-        </button>
-
-        <span style={{ fontSize: '11px', color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 'bold' }}>
-          <Zap style={{ width: '14px', height: '14px' }} /> DEMO SCENARIO:
-        </span>
-        <select
-          onChange={(e) => {
-            onScenarioChange(e.target.value);
-            e.target.value = '';
-          }}
-          style={{
-            background: '#0f172a',
-            color: '#f8fafc',
-            fontSize: '11px',
-            padding: '6px 10px',
-            borderRadius: '4px',
-            border: '1px solid #0284c7',
-            fontFamily: 'monospace',
-            cursor: 'pointer'
-          }}
-          defaultValue=""
-        >
-          <option value="" disabled>Select Casualty Event...</option>
-          <option value="SOLDIER_2_TRAUMA_CRITICAL">🚨 Soldier 2: Trauma Fall + Severe Hypoxia (Auto Drone)</option>
-          <option value="SOLDIER_3_PANIC_SOS">🚨 Soldier 3: Tactile Emergency SOS Panic Button</option>
-          <option value="SOLDIER_4_HYPOTHERMIA">⚠️ Soldier 4: Hypothermia Critical (33.8 °C)</option>
-          <option value="RESET_ALL_STABLE">🔄 Reset All Soldiers to Stable Patrol</option>
-        </select>
       </div>
 
       {/* ESP32 Hardware Ingestion & Red Signal Trigger Modal */}
       {showIoTModal && (
         <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'rgba(2, 6, 23, 0.85)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 9999,
-            padding: '16px'
-          }}
+          className="tactical-modal-overlay"
+          onClick={() => setShowIoTModal(false)}
         >
           <div
-            style={{
-              background: '#0b1329',
-              border: '1px solid #38bdf8',
-              borderRadius: '10px',
-              maxWidth: '640px',
-              width: '100%',
-              padding: '20px',
-              boxShadow: '0 0 35px rgba(56,189,248,0.25)',
-              color: '#f8fafc',
-              fontFamily: 'sans-serif',
-              position: 'relative'
-            }}
+            className="tactical-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', borderBottom: '1px solid rgba(56,189,248,0.2)', paddingBottom: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Cpu style={{ width: '20px', height: '20px', color: '#38bdf8' }} />
-                <h3 style={{ margin: 0, fontSize: '15px', color: '#38bdf8', fontFamily: 'monospace', letterSpacing: '0.05em' }}>
+                <h3 style={{ margin: 0, fontSize: '14px', color: '#38bdf8', fontFamily: 'monospace', letterSpacing: '0.05em' }}>
                   ESP32 HARDWARE SENSOR INTEGRATION
                 </h3>
               </div>
               <button
                 onClick={() => setShowIoTModal(false)}
-                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '4px' }}
+                aria-label="Close Modal"
               >
-                <X style={{ width: '18px', height: '18px' }} />
+                <X style={{ width: '20px', height: '20px' }} />
               </button>
             </div>
 
             {/* Local IP Endpoint for ESP32 HTTP POST */}
-            <div style={{ background: '#020617', padding: '10px 14px', borderRadius: '6px', border: '1px solid #1e293b', marginBottom: '14px', fontSize: '11px', fontFamily: 'monospace' }}>
+            <div style={{ background: '#020617', padding: '10px 12px', borderRadius: '6px', border: '1px solid #1e293b', marginBottom: '14px', fontSize: '11px', fontFamily: 'monospace', wordBreak: 'break-all' }}>
               <div style={{ color: '#94a3b8', marginBottom: '4px' }}>📡 Wi-Fi HTTP REST Ingestion Endpoint:</div>
               <div style={{ color: '#38bdf8', fontWeight: 'bold' }}>POST / GET: http://192.168.29.4:5001/api/telemetry</div>
               <div style={{ color: '#64748b', fontSize: '10px', marginTop: '2px' }}>
@@ -335,7 +332,7 @@ GPS fix age (ms): 35`
             </div>
 
             {/* Quick 1-Click Action Buttons for Demo */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '14px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '14px' }}>
               <button
                 onClick={() => sendDirectTelemetry({
                   soldierId: 'S1',
@@ -355,7 +352,8 @@ GPS fix age (ms): 35`
                   fontSize: '11px',
                   fontWeight: 'bold',
                   fontFamily: 'monospace',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  minHeight: '44px'
                 }}
               >
                 📍 PUSH GPS (28.7065, 77.6802) & TEMP (26.8°C)
@@ -380,7 +378,8 @@ GPS fix age (ms): 35`
                   fontWeight: 'bold',
                   fontFamily: 'monospace',
                   cursor: 'pointer',
-                  boxShadow: '0 0 15px rgba(239,68,68,0.5)'
+                  boxShadow: '0 0 15px rgba(239,68,68,0.5)',
+                  minHeight: '44px'
                 }}
               >
                 🚨 TRIGGER RED SIGNAL (AUTONOMOUS DRONE)
@@ -412,9 +411,9 @@ GPS fix age (ms): 35`
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap' }}>
               {iotStatusMsg && (
-                <div style={{ flex: 1, fontSize: '11px', color: iotStatusMsg.includes('🚨') ? '#f87171' : '#34d399', fontFamily: 'monospace' }}>
+                <div style={{ flex: '1 1 100%', fontSize: '11px', color: iotStatusMsg.includes('🚨') ? '#f87171' : '#34d399', fontFamily: 'monospace', marginBottom: '4px' }}>
                   {iotStatusMsg}
                 </div>
               )}
@@ -428,7 +427,8 @@ GPS fix age (ms): 35`
                   borderRadius: '6px',
                   fontSize: '11px',
                   fontFamily: 'monospace',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  minHeight: '40px'
                 }}
               >
                 Sync Parsed Data
@@ -444,7 +444,8 @@ GPS fix age (ms): 35`
                   fontSize: '11px',
                   fontFamily: 'monospace',
                   fontWeight: 'bold',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  minHeight: '40px'
                 }}
               >
                 🚨 Transmit Red Signal

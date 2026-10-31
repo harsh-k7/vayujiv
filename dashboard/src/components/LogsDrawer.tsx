@@ -41,7 +41,8 @@ export const LogsDrawer: React.FC<LogsDrawerProps> = ({ logs }) => {
         style={{
           flex: 1,
           overflowY: 'auto',
-          maxHeight: '130px',
+          minHeight: '110px',
+          maxHeight: '400px',
           display: 'flex',
           flexDirection: 'column',
           gap: '5px'
