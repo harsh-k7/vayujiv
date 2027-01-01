@@ -91,7 +91,10 @@ export const App: React.FC = () => {
     }
   };
 
+  // Commands go over the open socket so they reach the same server instance that
+  // streams to this page; HTTP is only the fallback while it is disconnected.
   const handleScenarioChange = async (scenario: string) => {
+    if (socketService.sendAction('TRIGGER_SCENARIO', { scenario })) return;
     try {
       await fetch(`${API_BASE}/api/scenarios/trigger`, {
         method: 'POST',
@@ -104,6 +107,7 @@ export const App: React.FC = () => {
   };
 
   const handleRecallDrone = async () => {
+    if (socketService.sendAction('RECALL_DRONE', { reason: 'Manual Operator Recall' })) return;
     try {
       await fetch(`${API_BASE}/api/drone/recall`, {
         method: 'POST',
