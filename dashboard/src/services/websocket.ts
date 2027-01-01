@@ -1,7 +1,10 @@
+import { API_BASE } from './api';
+
 export class VayujivSocket {
   private ws: WebSocket | null = null;
   private url: string;
   private reconnectInterval: number = 2000;
+  private hasOpened = false;
   private onDataCallback: ((data: any) => void) | null = null;
 
   constructor(url?: string) {
@@ -30,6 +33,7 @@ export class VayujivSocket {
       this.ws = new WebSocket(this.url);
 
       this.ws.onopen = () => {
+        this.hasOpened = true;
         console.log('[VAYUJIV-WS] Connected to Command Gateway');
       };
 
@@ -45,6 +49,10 @@ export class VayujivSocket {
       };
 
       this.ws.onclose = () => {
+        if (!this.hasOpened) {
+          this.initStream();
+          return;
+        }
         console.warn('[VAYUJIV-WS] Lost connection. Reconnecting in 2s...');
         setTimeout(() => this.initSocket(), this.reconnectInterval);
       };
@@ -56,6 +64,25 @@ export class VayujivSocket {
     } catch (e) {
       setTimeout(() => this.initSocket(), this.reconnectInterval);
     }
+  }
+
+  // Fallback for hosts where the WebSocket can't be opened: the same messages
+  // arrive as server-sent events, and commands go over HTTP.
+  private initStream() {
+    const stream = new EventSource(`${API_BASE}/api/stream`);
+    stream.onmessage = (event) => {
+      try {
+        this.onDataCallback?.(JSON.parse(event.data));
+      } catch (err) {
+        console.error('[VAYUJIV-STREAM] Bad message:', err);
+      }
+    };
+    stream.onerror = () => {
+      // EventSource reconnects by itself unless the server refused the request
+      if (stream.readyState === EventSource.CLOSED) {
+        setTimeout(() => this.initStream(), this.reconnectInterval);
+      }
+    };
   }
 
   public sendAction(action: string, payload: any = {}): boolean {

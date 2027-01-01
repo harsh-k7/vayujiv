@@ -20,8 +20,12 @@ app.use(express.json());
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
+// Browsers that can't open a WebSocket listen on /api/stream instead
+const streamClients = new Set();
+
 function broadcast(data) {
   const msg = JSON.stringify(data);
+  streamClients.forEach(res => res.write('data: ' + msg + '\n\n'));
   wss.clients.forEach(client => {
     if (client.readyState === WebSocket.OPEN) {
       client.send(msg);
@@ -31,6 +35,31 @@ function broadcast(data) {
 
 simulator.setBroadcastCallback(broadcast);
 simulator.start();
+
+function initialState() {
+  const db = getDb();
+  return {
+    type: 'INITIAL_STATE',
+    soldiers: db.soldiers,
+    drone: droneController.getState(),
+    alerts: db.alerts,
+    noFlyZones: db.noFlyZones,
+    baseStation: db.baseStation,
+    logs: db.systemLogs
+  };
+}
+
+// Same messages as the WebSocket, sent as server-sent events over plain HTTP
+app.get('/api/stream', (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive'
+  });
+  res.write('data: ' + JSON.stringify(initialState()) + '\n\n');
+  streamClients.add(res);
+  res.on('close', () => streamClients.delete(res));
+});
 
 app.get('/api/soldiers', (req, res) => {
   const db = getDb();
@@ -266,15 +295,7 @@ mqttClient.on('message', (topic, message) => {
 
 wss.on('connection', ws => {
   const db = getDb();
-  ws.send(JSON.stringify({
-    type: 'INITIAL_STATE',
-    soldiers: db.soldiers,
-    drone: droneController.getState(),
-    alerts: db.alerts,
-    noFlyZones: db.noFlyZones,
-    baseStation: db.baseStation,
-    logs: db.systemLogs
-  }));
+  ws.send(JSON.stringify(initialState()));
 
   ws.on('message', message => {
     try {
