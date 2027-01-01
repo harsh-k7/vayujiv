@@ -131,7 +131,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         droneMarkerRef.current = L.marker([drone.currentLat, drone.currentLng], { icon: droneIcon }).addTo(map);
       }
 
-      // Waypoints Path (A* trajectory)
+      // Waypoints path
       if (drone.waypoints && drone.waypoints.length > 0 && isAirborne) {
         const latlngs = drone.waypoints.map(wp => [wp.lat, wp.lng]);
         if (polylineRef.current) {
@@ -180,7 +180,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <MapPin style={{ width: '15px', height: '15px', color: '#38bdf8' }} />
           <h2 style={{ fontSize: '12px', fontWeight: 'bold', color: '#38bdf8', margin: 0, fontFamily: 'var(--font-hud)' }}>
-            TACTICAL RADAR & A* UAV
+            TACTICAL MAP & UAV ROUTE
           </h2>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', fontFamily: 'monospace' }}>

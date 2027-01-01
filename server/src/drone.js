@@ -1,12 +1,12 @@
 /**
- * VAYUJIV Drone SITL & A* Mission Controller
+ * VAYUJIV Simulated Drone Mission Controller
  */
 
 class DroneController {
   constructor() {
     this.state = {
       droneId: 'UAV-VAYU-01',
-      model: 'Quad-Rotor Medical Lifter (SITL)',
+      model: 'Quad-Rotor Medical Lifter (Simulated)',
       status: 'IDLE',
       battery: 100,
       altitude: 0,
@@ -48,7 +48,7 @@ class DroneController {
     return R * c;
   }
 
-  planAStarPath(startLat, startLng, targetLat, targetLng, noFlyZones = []) {
+  planDetourPath(startLat, startLng, targetLat, targetLng, noFlyZones = []) {
     const waypoints = [{ lat: startLat, lng: startLng }];
     let detourNeeded = false;
     let detourPoint = null;
@@ -61,7 +61,7 @@ class DroneController {
         detourNeeded = true;
         const offsetLat = nfz.center[0] + 0.0035;
         const offsetLng = nfz.center[1] - 0.0038;
-        detourPoint = { lat: offsetLat, lng: offsetLng, note: 'A* Obstacle Clearance Node' };
+        detourPoint = { lat: offsetLat, lng: offsetLng, note: 'No-Fly Zone Detour Point' };
         break;
       }
     }
@@ -87,7 +87,7 @@ class DroneController {
     this.state.payloadDropped = false;
     this.state.missionStartTime = new Date().toISOString();
 
-    const path = this.planAStarPath(
+    const path = this.planDetourPath(
       this.state.currentLat,
       this.state.currentLng,
       targetSoldier.lat,

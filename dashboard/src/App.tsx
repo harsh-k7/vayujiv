@@ -207,7 +207,7 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Vitals Telemetry & AI Triage Formula Breakdown */}
+          {/* Right Column: Vitals Telemetry & Triage Formula Breakdown */}
           <div className="tactical-col-telemetry">
             <div style={{ flex: '1 1 55%', minHeight: '320px' }}>
               <VitalsPanel soldier={selectedSoldier} />

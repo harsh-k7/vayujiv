@@ -1,5 +1,5 @@
 /**
- * VAYUJIV Battlefield Soldier Simulator & LoRa Packet Generator
+ * VAYUJIV Battlefield Soldier Simulator
  */
 
 import { getDb, logSystemEvent } from './db.js';
@@ -115,7 +115,7 @@ class SimulatorEngine {
         const dispatchRes = droneController.dispatchMission(soldier, db.noFlyZones);
         if (dispatchRes.success) {
           alertItem.droneDispatched = true;
-          logSystemEvent('INFO', 'Autonomous Drone UAV-VAYU-01 launched for casualty ' + soldier.callsign, 'DRONE_SITL');
+          logSystemEvent('INFO', 'Autonomous Drone UAV-VAYU-01 launched for casualty ' + soldier.callsign, 'DRONE_SIM');
         }
       }
     }
@@ -240,7 +240,7 @@ class SimulatorEngine {
         droneController.state.currentLat = db.baseStation.lat;
         droneController.state.currentLng = db.baseStation.lng;
       }
-      // Position NoFlyZone between base station and soldier so A* detour can be visually showcased
+      // Position NoFlyZone between base station and soldier so the detour can be visually showcased
       if (db.noFlyZones && db.noFlyZones.length > 0) {
         db.noFlyZones[0].center = [
           (db.baseStation.lat + soldier.lat) / 2 + 0.0006,
