@@ -114,7 +114,7 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
               {soldier.packetCount ? 'REAL HARDWARE STREAM (LIVE)' : 'AWAITING ESP32 PACKET...'}
             </span>
             <span style={{ color: '#94a3b8', fontSize: '10px' }}>
-              {soldier.packetCount ? `Packets: #${soldier.packetCount}` : 'Wi-Fi: jiowife'}
+              {soldier.packetCount ? `Packets: #${soldier.packetCount}` : 'Packets: none yet'}
             </span>
           </div>
           <div style={{ fontSize: '10px', color: '#cbd5e1', display: 'flex', justifyContent: 'space-between' }}>
@@ -126,7 +126,7 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
         </div>
       )}
 
-      {/* PPG Waveform Preview */}
+      {/* Static waveform illustration */}
       <div
         style={{
           background: '#020617',
@@ -147,9 +147,9 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Heart style={{ width: '12px', height: '12px', color: '#f43f5e' }} /> LIVE PPG CARDIAC WAVEFORM
+            <Heart style={{ width: '12px', height: '12px', color: '#f43f5e' }} /> HEART RHYTHM
           </span>
-          <span style={{ color: '#10b981' }}>1 Hz FILTERED</span>
+          <span style={{ color: '#10b981' }}>ILLUSTRATION</span>
         </div>
         <svg viewBox="0 0 300 35" style={{ width: '100%', height: '35px', stroke: '#38bdf8', fill: 'none', strokeWidth: 2 }}>
           <path d="M 0,18 L 40,18 L 45,8 L 50,28 L 55,4 L 60,32 L 65,18 L 100,18 L 140,18 L 145,8 L 150,28 L 155,4 L 160,32 L 165,18 L 200,18 L 240,18 L 245,8 L 250,28 L 255,4 L 260,32 L 265,18 L 300,18" />
@@ -212,10 +212,10 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
           </div>
         </div>
 
-        {/* MPU Motion */}
+        {/* Motion */}
         <div style={{ background: 'rgba(15,23,42,0.6)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(56,189,248,0.15)' }}>
           <div style={{ fontSize: '10px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Gauge style={{ width: '12px', height: '12px', color: '#10b981' }} /> MPU MOTION
+            <Gauge style={{ width: '12px', height: '12px', color: '#10b981' }} /> MOTION
           </div>
           <div
             style={{
@@ -247,25 +247,25 @@ export const VitalsPanel: React.FC<VitalsPanelProps> = ({ soldier }) => {
         <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8' }}>
           <span>Motion Signal Quality:</span>
           <span style={{ color: vitals.signalQuality > 80 ? '#10b981' : '#f59e0b', fontWeight: 'bold', fontFamily: 'monospace' }}>
-            {vitals.signalQuality}% {vitals.signalQuality < 80 ? '(Motion Gating Active)' : ''}
+            {vitals.signalQuality}% {vitals.signalQuality < 80 ? '(High Motion)' : ''}
           </span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8' }}>
-          <span>GPS Satellites Locked:</span>
+          <span>GPS:</span>
           <span style={{ color: '#38bdf8', fontWeight: 'bold', fontFamily: 'monospace' }}>
-            {vitals.satellites ?? 12} Sats (Fix Age: {vitals.lastFixAge ?? 35}ms)
+            {vitals.satellites !== undefined ? `${vitals.satellites} Sats (Fix Age: ${vitals.lastFixAge}ms)` : 'Simulated position'}
           </span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8' }}>
           <span>Battery Pack:</span>
           <span style={{ color: '#f8fafc', fontFamily: 'monospace' }}>
-            {Math.round(vitals.battery)}% (2000 mAh Li-Po)
+            {Math.round(vitals.battery)}%
           </span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8' }}>
-          <span>LoRa Encryption:</span>
+          <span>Data Source:</span>
           <span style={{ color: '#10b981', fontWeight: 'bold', fontFamily: 'monospace' }}>
-            AES-128 GCM [PASS]
+            {soldier.packetCount ? 'Telemetry API' : 'Simulator'}
           </span>
         </div>
       </div>

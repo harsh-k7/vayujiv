@@ -42,7 +42,7 @@ export const TriageExplainCard: React.FC<TriageExplainCardProps> = ({ triage }) 
             fontFamily: 'var(--font-hud)'
           }}
         >
-          <Cpu style={{ width: '15px', height: '15px' }} /> AI TRIAGE EXPLAINABILITY
+          <Cpu style={{ width: '15px', height: '15px' }} /> TRIAGE SCORE BREAKDOWN
         </h3>
         <span
           style={{
@@ -55,7 +55,7 @@ export const TriageExplainCard: React.FC<TriageExplainCardProps> = ({ triage }) 
             fontFamily: 'monospace'
           }}
         >
-          CONFIDENCE: {(triage.mlConfidence * 100).toFixed(0)}%
+          RULE-BASED
         </span>
       </div>
 

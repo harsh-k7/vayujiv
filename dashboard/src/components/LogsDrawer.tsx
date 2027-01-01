@@ -33,7 +33,7 @@ export const LogsDrawer: React.FC<LogsDrawerProps> = ({ logs }) => {
           <Terminal style={{ width: '15px', height: '15px' }} /> EVENT AUDIT LOG STREAM
         </div>
         <span style={{ fontSize: '10px', color: '#94a3b8', fontFamily: 'monospace' }}>
-          SQLITE LOGGED // {logs.length} ENTRIES
+          IN-MEMORY LOG // {logs.length} ENTRIES
         </span>
       </div>
 

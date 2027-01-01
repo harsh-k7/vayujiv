@@ -58,7 +58,7 @@ GPS fix age (ms): 35`
       });
       const data = await res.json();
       if (isRed) {
-        setIotStatusMsg('🚨 CRITICAL RED SIGNAL BROADCAST! UAV Drone Dispatched on A* Route!');
+        setIotStatusMsg('🚨 CRITICAL RED SIGNAL BROADCAST! Simulated UAV dispatched!');
       } else {
         setIotStatusMsg(`✅ GPS & Temp Synced from Serial Monitor log!`);
       }
@@ -190,7 +190,7 @@ GPS fix age (ms): 35`
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', flex: '1 1 auto' }}>
-          {/* LoRa Uplink */}
+          {/* Data Source */}
           <div
             style={{
               background: 'rgba(15,23,42,0.8)',
@@ -204,7 +204,7 @@ GPS fix age (ms): 35`
           >
             <Radio style={{ width: '13px', height: '13px', color: '#10b981', flexShrink: 0 }} />
             <div style={{ color: '#10b981', fontWeight: 'bold', fontFamily: 'monospace', fontSize: '11px' }}>
-              865–867 MHz
+              SIMULATED DATA
             </div>
           </div>
 
@@ -325,7 +325,7 @@ GPS fix age (ms): 35`
             {/* Local IP Endpoint for ESP32 HTTP POST */}
             <div style={{ background: '#020617', padding: '10px 12px', borderRadius: '6px', border: '1px solid #1e293b', marginBottom: '14px', fontSize: '11px', fontFamily: 'monospace', wordBreak: 'break-all' }}>
               <div style={{ color: '#94a3b8', marginBottom: '4px' }}>📡 Wi-Fi HTTP REST Ingestion Endpoint:</div>
-              <div style={{ color: '#38bdf8', fontWeight: 'bold' }}>POST / GET: http://192.168.29.4:5001/api/telemetry</div>
+              <div style={{ color: '#38bdf8', fontWeight: 'bold' }}>POST / GET: {window.location.origin}/api/telemetry</div>
               <div style={{ color: '#64748b', fontSize: '10px', marginTop: '2px' }}>
                 Query or JSON: ?lat=28.706578&lng=77.680298&temp=26.81&redSignal=1
               </div>

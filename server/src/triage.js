@@ -1,5 +1,5 @@
 /**
- * VAYUJIV AI Triage Classification Engine
+ * VAYUJIV Rule-Based Triage Engine
  * Based on Section 5.7 & Table 5.4 of Project Synopsis
  * Severity score S = 0.40 * dSpO2 + 0.30 * dHR + 0.20 * dT + 0.10 * dM
  */
@@ -96,7 +96,7 @@ export function evaluateTriage(vitals, recentHistory = []) {
     if (hrTrend > 3 && hr > 115) {
       mlPriority = 'RED';
       mlConfidence = 0.96;
-      reasons.push('Rapid cardiac acceleration trend detected by ML window');
+      reasons.push('Rapid cardiac acceleration trend across recent readings');
     }
   }
 
