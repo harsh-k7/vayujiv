@@ -11,9 +11,10 @@ export class VayujivSocket {
       const isBrowser = typeof window !== 'undefined';
       const isLocalhost = isBrowser && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
       const wsProto = isBrowser && window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      // vercel.json only routes /api/* to the server, so the socket must connect under /api
       const defaultHost = isLocalhost
         ? 'ws://localhost:5001'
-        : (isBrowser ? `${wsProto}//${window.location.host}` : 'ws://localhost:5001');
+        : (isBrowser ? `${wsProto}//${window.location.host}/api/ws` : 'ws://localhost:5001');
 
       this.url = (import.meta as any).env?.VITE_WS_URL || defaultHost;
     }
@@ -57,10 +58,12 @@ export class VayujivSocket {
     }
   }
 
-  public sendAction(action: string, payload: any = {}) {
+  public sendAction(action: string, payload: any = {}): boolean {
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify({ action, ...payload }));
+      return true;
     }
+    return false;
   }
 }
 

@@ -285,6 +285,11 @@ wss.on('connection', ws => {
           alert.acknowledged = true;
           broadcast({ type: 'ALERT_ACKNOWLEDGED', alertId: alert.id });
         }
+      } else if (parsed.action === 'TRIGGER_SCENARIO') {
+        simulator.injectScenario(parsed.scenario);
+      } else if (parsed.action === 'RECALL_DRONE') {
+        droneController.recallMission(parsed.reason || 'Operator Manual Command');
+        broadcast({ type: 'DRONE_UPDATE', drone: droneController.getState() });
       }
     } catch (e) {
       console.error('WS error:', e.message);
@@ -292,10 +297,14 @@ wss.on('connection', ws => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log('[VAYUJIV-SERVER] Command Gateway running on port ' + PORT);
-  console.log('[VAYUJIV-SERVER] REST: http://localhost:' + PORT + ' | WS: ws://localhost:' + PORT);
-});
+// On Vercel the platform starts the exported server itself
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log('[VAYUJIV-SERVER] Command Gateway running on port ' + PORT);
+    console.log('[VAYUJIV-SERVER] REST: http://localhost:' + PORT + ' | WS: ws://localhost:' + PORT);
+  });
+}
 
-export default app;
+// Export the HTTP server, not the Express app, so WebSocket upgrades reach ws
+export default server;
 export { app, server };
